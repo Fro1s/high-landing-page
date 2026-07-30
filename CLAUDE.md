@@ -21,7 +21,9 @@ All copy is hardcoded **Portuguese (pt-BR)** in arrays at the top of each sectio
 
 ## The design is the spec
 
-`Landing high technology design.zip` in the repo root holds the source design (`HIGH Landing.dc.html` — a single HTML file with inline styles plus a `<script>` describing behavior). It is **untracked on purpose** — a local working file, so it may be absent in a fresh clone. The current landing is a deliberate 1:1 reproduction of it: **exact px, `clamp()`, and rgba values from the design are preserved as Tailwind arbitrary values rather than rounded to Tailwind's scale.** When changing layout or spacing, check the design file first — a value that looks like a typo (`text-[14.5px]`, `border-white/9`) is almost always intentional.
+This landing is a deliberate 1:1 reproduction of an external design (`HIGH Landing.dc.html`, delivered as `Landing high technology design.zip`). **That file is no longer in the repo** — it was a local working file and has been deleted, so the code is now the only record of it.
+
+That makes one rule load-bearing: **the exact px, `clamp()`, and rgba values in the markup came from the design and were never rounded to Tailwind's scale.** A value that looks like a typo — `text-[14.5px]`, `border-white/9`, `rounded-[22px]`, `tracking-[.16em]` — is intentional. Don't "clean up" arbitrary values into nearest-scale utilities; there is no longer a source to restore them from.
 
 Three deliberate deviations from that file, all load-bearing:
 
@@ -68,7 +70,16 @@ One open TODO in `site.ts`: `linkedin` is `"#"` — the real URL is unknown, so 
 
 The exception is **[TestimonialsSection.tsx](src/components/landing/TestimonialsSection.tsx): all three testimonials are still mock** — Marina Vasques, Rafael Kimura and Aline Duarte do not exist, nor do their companies. Kept as placeholders at the user's explicit request. Replace before production and never cite them as facts about the company.
 
-Several claims in `FaqSection`, `MethodSection` and `PlansSection` came from the design rather than from the company and are pending confirmation — LGPD/segregated environments, "IP yours from the first commit", "90-day guarantee", the "Mais contratado" badge. See `CONTEUDO-PENDENTE.md`.
+### Still owed by the company
+
+Carried over from the design, not yet confirmed or supplied. Don't present any of it as fact:
+
+- **LinkedIn URL** — `site.ts` has `"#"`; the footer link goes nowhere.
+- **The three testimonials** — mock, as above.
+- **All eight images** — still `picsum.photos`. Real screenshots of Onde morar, Easy Ticket and Sustentare are the biggest open visual gap.
+- **Unverified claims** in `FaqSection`, `MethodSection` and `PlansSection`: LGPD/segregated environments, "runs inside your own cloud", "IP yours from the first commit", "90-day guarantee", the "Mais contratado" badge, "we reply within 1 business day", "NDA signed up front", and the `dias 1–14 / 15–28 / 30–120` calendar.
+- **Optional footer data** never provided: city/coverage, CNPJ, a privacy-policy page (the footer names one but doesn't link it).
+- **The form has no destination** — deliberate for now; see above.
 
 ## Images
 
@@ -84,4 +95,4 @@ The favicon is [src/app/icon.svg](src/app/icon.svg) — a white H on a dark roun
 
 The dependency tree is deliberately minimal: runtime is `next`, `react`, `react-dom`, `clsx`, `tailwind-merge`, `postcss`, `autoprefixer` — nothing else. The previous design's Radix, shadcn, aceternity, `motion`, `ogl` and `lucide-react` packages were all removed once unused. **There is no component library and no icon package.** The one SVG on the page (the header's mobile menu button) is inline. Before adding a dependency for a UI primitive, check whether plain markup plus the existing tokens covers it — `FaqSection` uses native `<details>` and a CSS `[open]` selector instead of an accordion library.
 
-`CONTEUDO-PENDENTE.md` tracks the content still owed by the user. Keep it current when data lands.
+Open content items live in "Still owed by the company" above. Keep that list current as data lands.
