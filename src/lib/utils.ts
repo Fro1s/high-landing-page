@@ -1,28 +1,30 @@
 import { clsx, type ClassValue } from "clsx"
 import { twMerge } from "tailwind-merge"
+import { SITE } from "@/lib/site"
 
 export function cn(...inputs: ClassValue[]) {
   return twMerge(clsx(inputs))
 }
 
-export const FOOTER_TEXT = 'High Development';
+export const FOOTER_TEXT = SITE.name;
 
 export const LOGO_URL = '/logo-high.png';
 
 export const OPEN_GRAPH = {
-  url: 'https://www.high-development.com.br',
-  title: 'High Development',
-  description: FOOTER_TEXT,
+  url: SITE.domain,
+  title: SITE.name,
+  description: SITE.tagline,
   images: [
     {
       url: LOGO_URL,
-      alt: 'High Development Logo',
+      alt: `${SITE.name} Logo`,
     },
   ],
 };
 
 export const getMetadata = (title: string) => ({
+  metadataBase: new URL(SITE.domain),
   title,
-  description: `${title} - ${FOOTER_TEXT}`,
+  description: SITE.tagline,
   openGraph: OPEN_GRAPH,
 });
