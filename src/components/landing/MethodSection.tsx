@@ -1,86 +1,77 @@
-import Image from "next/image";
-import type { CSSProperties } from "react";
-
 const steps = [
   {
-    number: "01",
-    title: "Diagnóstico · dias 1–14",
+    title: "Diagnóstico",
+    when: "Primeiros dias",
     description:
       "Mapeamos os processos, medimos tempo e custo por etapa e priorizamos por retorno. Você recebe um plano com estimativas, não um orçamento genérico.",
+    step: "lg:mt-[210px]",
   },
   {
-    number: "02",
-    title: "Piloto · dias 15–28",
+    title: "Piloto",
+    when: "No ar em menos de 7 dias",
     description:
       "Uma solução real em produção, com escopo fechado. O objetivo é evidência: quanto custo, tempo ou receita mudou de fato.",
+    step: "lg:mt-[140px]",
   },
   {
-    number: "03",
-    title: "Escala · dias 30–120",
+    title: "Escala",
+    when: "Dias 30 a 120",
     description:
-      "Levamos o que funcionou para as áreas vizinhas, reaproveitando o que já foi validado — cada nova frente custa menos que a anterior.",
+      "Levamos o que funcionou para as áreas vizinhas, reaproveitando o que já foi validado. Cada nova frente custa menos que a anterior.",
+    step: "lg:mt-[70px]",
   },
   {
-    number: "04",
-    title: "Operação assistida · contínuo",
+    title: "Operação assistida",
+    when: "Contínuo",
     description:
       "Monitoramento, plantão e evolução. Seu time recebe documentação e treinamento para assumir o que quiser assumir.",
+    step: "lg:mt-0",
   },
 ];
 
+const stack = ["TypeScript", "Python", "n8n", "AWS", "PostgreSQL", "React", "Kubernetes", "LangGraph", "Snowflake", "Terraform"];
+
 export default function MethodSection() {
   return (
-    <section
-      id="metodo"
-      className="scroll-mt-[90px] border-y border-white/6 bg-surface-1"
-    >
-      <div className="mx-auto max-w-[1240px] px-[clamp(20px,5vw,56px)] py-[clamp(56px,8vw,104px)]">
-        <div
-          className="rv-view grid grid-cols-[repeat(auto-fit,minmax(min(300px,100%),1fr))] gap-[clamp(28px,4vw,64px)]"
-          style={{ "--rv-dur": ".9s", "--rv-cover": "26%" } as CSSProperties}
-        >
-          <div>
-            <div className="text-[12.5px] tracking-[.2em] text-accent uppercase">
-              02 — Método
-            </div>
-            <h2 className="mt-3.5 mb-5 max-w-[20ch] font-display text-[clamp(30px,4.2vw,52px)] leading-[1.04] font-medium tracking-[-.03em]">
-              Quatro etapas entre a dor e o número no fechamento.
-            </h2>
-            <p className="mb-[26px] max-w-[40ch] text-[15.5px] leading-[1.62] text-fg-muted">
-              Nenhuma etapa avança sem critério de saída acordado. Você sabe o
-              que recebe, quando, e como será medido.
-            </p>
-            <div className="relative h-[clamp(220px,26vw,300px)] overflow-hidden rounded-[20px] border border-white/8 bg-surface-4">
-              <Image
-                src="https://picsum.photos/seed/high-workshop/1200/700?grayscale"
-                alt="Time da HIGH em workshop de diagnóstico"
-                fill
-                sizes="(max-width: 900px) 100vw, 560px"
-                className="object-cover"
-              />
-            </div>
-          </div>
+    <section id="metodo" className="overflow-hidden bg-ink pt-[clamp(96px,11vw,170px)] text-paper">
+      <div className="miolo">
+        <h2 className="larga titulo max-w-[17ch]">
+          Quatro etapas <strong>entre a dor e o número</strong> no fechamento
+        </h2>
+        <p className="mt-7 max-w-[46ch] text-[18px] leading-[1.55] text-paper/80 text-pretty">
+          Nenhuma etapa avança sem critério de saída acordado. Você sabe o que
+          recebe, quando, e como será medido.
+        </p>
 
-          <div className="flex flex-col">
-            {steps.map((step) => (
-              <div
-                key={step.number}
-                className="flex gap-5 border-t border-white/9 py-[26px] last:border-b last:border-b-white/9"
-              >
-                <div className="flex-none pt-1 font-display text-[14px] text-accent">
-                  {step.number}
-                </div>
-                <div>
-                  <h3 className="mb-2 font-display text-[20px] font-medium">
-                    {step.title}
-                  </h3>
-                  <p className="text-[15px] leading-[1.6] text-fg-muted">
-                    {step.description}
-                  </p>
-                </div>
-              </div>
-            ))}
-          </div>
+        {/* No computador, cada etapa começa mais alto que a anterior. */}
+        <ol className="mt-14 grid gap-x-6 gap-y-12 pb-[clamp(80px,9vw,140px)] lg:mt-6 lg:grid-cols-4">
+          {steps.map((step, index) => (
+            <li key={step.title} className={`border-t-[6px] border-lime pt-5 ${step.step}`}>
+              <span aria-hidden className="larga text-[20px] text-lime">
+                <strong>{index + 1}</strong>
+              </span>
+              <h3 className="larga mt-6 text-[clamp(26px,2.1vw,32px)]">
+                <strong>{step.title}</strong>
+              </h3>
+              <p className="mt-2 text-[15px] font-medium text-lime">{step.when}</p>
+              <p className="mt-4 max-w-[44ch] text-[16px] leading-[1.55] text-paper/80 text-pretty">{step.description}</p>
+            </li>
+          ))}
+        </ol>
+      </div>
+
+      <div className="border-t border-paper/20 py-7">
+        <p className="sr-only">Tecnologias que usamos: {stack.join(", ")}.</p>
+        <div aria-hidden className="flex w-max animate-[drift_60s_linear_infinite]">
+          {[0, 1].map((copy) => (
+            <div key={copy} className="flex gap-14 pr-14">
+              {[...stack, ...stack].map((tech, index) => (
+                <span key={index} className="larga text-[24px] whitespace-nowrap text-paper/60">
+                  {tech}
+                </span>
+              ))}
+            </div>
+          ))}
         </div>
       </div>
     </section>

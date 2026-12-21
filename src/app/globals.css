@@ -1,190 +1,251 @@
 @import "tailwindcss";
 
 @theme {
-  /* Superfícies */
   --color-ink: #08090a;
-  --color-surface-1: #0a0c0d;
-  --color-surface-2: #0b0d0f;
-  --color-surface-3: #0c0f11;
-  --color-surface-4: #0d1113;
-  --color-surface-5: #0e1214;
-  --color-surface-6: #0a0c0e;
-  --color-surface-input: #0f1315;
+  --color-paper: #f2f4f5;
+  --color-surface: #0e1214;
+  --color-lime: #c9f24d;
+  --color-lime-soft: #e4ff9b;
 
-  /* Acento */
-  --color-accent: #c9f24d;
-  --color-accent-hover: #e4ff9b;
-
-  /* Escala de texto */
-  --color-fg: #f2f4f5;
-  --color-fg-quote: #edf0f2;
-  --color-fg-chip: #e4e8ea;
-  --color-fg-body: #c6cbcf;
-  --color-fg-list: #c0c6cb;
-  --color-fg-tag: #a8afb6;
-  --color-fg-nav: #9aa1a8;
-  --color-fg-muted: #8a9199;
-  --color-fg-marquee: #7e858c;
-  --color-fg-meta: #6f767d;
-  --color-fg-faint: #565e66;
-
-  /* Tipografia */
-  --font-display: var(--font-space-grotesk), sans-serif;
-  --font-sans: var(--font-dm-sans), system-ui, sans-serif;
+  --font-sans: var(--font-archivo), system-ui, sans-serif;
 }
 
-@keyframes rv {
+@keyframes subir {
   from {
-    opacity: 0;
-    transform: translateY(26px);
+    transform: translateY(110%);
+  }
+}
+
+@keyframes crescer {
+  from {
+    transform: scaleY(0);
+  }
+}
+
+@keyframes abrir {
+  from {
+    clip-path: inset(0 100% 0 0 round 999px);
   }
   to {
-    opacity: 1;
-    transform: none;
+    clip-path: inset(0 0 0 0 round 999px);
   }
 }
 
-@keyframes floaty {
-  0%,
-  100% {
-    transform: translateY(-10px);
-  }
-  50% {
-    transform: translateY(10px);
+@keyframes tracar {
+  from {
+    stroke-dashoffset: 1;
   }
 }
 
-@keyframes pulseGlow {
-  0%,
-  100% {
-    opacity: 0.45;
-    transform: scale(1);
-  }
-  50% {
-    opacity: 0.8;
-    transform: scale(1.08);
+@keyframes surgir {
+  from {
+    opacity: 0;
+    transform: translateY(24px);
   }
 }
 
 @keyframes drift {
-  from {
-    transform: translateX(0);
-  }
   to {
     transform: translateX(-50%);
   }
 }
 
-@keyframes blink {
-  0%,
-  100% {
-    opacity: 1;
-  }
-  50% {
-    opacity: 0.25;
-  }
-}
-
 @layer base {
+  /* `clip` em vez de `hidden`: não cria scroll container, que quebraria o sticky. */
   html {
-    scroll-behavior: smooth;
+    background: var(--color-ink);
+    scrollbar-color: #565e66 var(--color-ink);
   }
 
-  /* `clip` em vez de `hidden`: contém o marquee sem criar um scroll container,
-     que quebraria o `position: sticky` do header. */
   body {
     overflow-x: clip;
     background: var(--color-ink);
-    color: var(--color-fg);
+    color: var(--color-paper);
     font-family: var(--font-sans);
     -webkit-font-smoothing: antialiased;
   }
 
-  a {
-    color: var(--color-accent);
-    text-decoration: none;
-  }
-
-  a:hover {
-    color: var(--color-accent-hover);
-  }
-
   ::selection {
-    background: var(--color-accent);
+    background: var(--color-lime);
     color: var(--color-ink);
+  }
+
+  .bg-lime ::selection {
+    background: var(--color-ink);
+    color: var(--color-lime);
   }
 
   summary::-webkit-details-marker {
     display: none;
   }
 
-  input,
-  textarea,
-  select,
   button {
-    font-family: inherit;
+    cursor: pointer;
   }
 
-  input::placeholder,
-  textarea::placeholder {
-    color: var(--color-fg-faint);
+  :focus-visible {
+    outline: 3px solid currentColor;
+    outline-offset: 4px;
   }
 }
 
 @layer components {
-  /* Entrada no carregamento (hero). Duração via --rv-dur. */
-  .rv-load {
-    animation: rv var(--rv-dur, 0.9s) cubic-bezier(0.2, 0.7, 0.2, 1) both;
+  /* Voz dos títulos: letra larga e fina, com o ponto principal em <strong>. */
+  .larga {
+    font-stretch: 125%;
+    font-weight: 300;
+    letter-spacing: -0.05em;
+    line-height: 1.02;
+    text-wrap: balance;
   }
 
-  /* Entrada ao entrar em viewport. Usa scroll-driven animation nativa onde
-     houver suporte (Chrome/Edge) e cai para IntersectionObserver no resto. */
-  .rv-view {
-    animation: rv var(--rv-dur, 0.9s) cubic-bezier(0.2, 0.7, 0.2, 1) both;
-    animation-timeline: view();
-    animation-range: entry 5% cover var(--rv-cover, 28%);
+  .larga strong {
+    font-weight: 800;
   }
 
-  @supports not (animation-timeline: view()) {
-    .rv-view {
-      animation: none;
-      opacity: 0;
-      transform: translateY(26px);
-      transition:
-        opacity 0.85s cubic-bezier(0.2, 0.7, 0.2, 1) var(--rv-delay, 0s),
-        transform 0.85s cubic-bezier(0.2, 0.7, 0.2, 1) var(--rv-delay, 0s);
+  .titulo {
+    font-size: clamp(34px, 5vw, 76px);
+  }
+
+  /* Só para a marca HIGH: letra alta e estreita. */
+  .alta {
+    font-stretch: 62%;
+    font-weight: 800;
+    letter-spacing: -0.006em;
+    word-spacing: 0.05em;
+    line-height: 0.9;
+    text-wrap: balance;
+  }
+
+  .miolo {
+    margin-inline: auto;
+    max-width: 1360px;
+    padding-inline: clamp(20px, 4vw, 56px);
+  }
+
+  .botao {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 999px;
+    padding: 15px 26px;
+    font-size: 16px;
+    font-weight: 600;
+    line-height: 1.25;
+    text-align: center;
+    transition:
+      background-color 0.2s,
+      transform 0.2s;
+  }
+
+  .botao:active {
+    transform: scale(0.98);
+  }
+
+  .botao-lime {
+    background: var(--color-lime);
+    color: var(--color-ink);
+  }
+
+  .botao-lime:hover {
+    background: var(--color-lime-soft);
+  }
+
+  .botao-ink {
+    background: var(--color-ink);
+    color: var(--color-paper);
+  }
+
+  .botao-ink:hover {
+    background: var(--color-surface);
+  }
+
+  .botao-linha {
+    box-shadow: inset 0 0 0 1.5px currentColor;
+  }
+
+  .botao-linha:hover {
+    background: color-mix(in srgb, currentColor 10%, transparent);
+  }
+
+  .botao-menor {
+    padding: 11px 20px;
+    font-size: 15px;
+  }
+
+  /* Abertura: as linhas sobem de trás de uma máscara e os desenhos entram depois. */
+  .hero-linha {
+    animation: subir 0.9s cubic-bezier(0.2, 0.7, 0.2, 1) both;
+    animation-delay: var(--atraso, 0s);
+  }
+
+  .hero-faixa {
+    animation: abrir 0.8s 0.6s cubic-bezier(0.2, 0.7, 0.2, 1) both;
+  }
+
+  .hero-traco {
+    stroke-dasharray: 1;
+    animation: tracar 2.2s 1s cubic-bezier(0.5, 0, 0.2, 1) both;
+  }
+
+  .hero-haste {
+    transform-box: fill-box;
+    transform-origin: bottom;
+    animation: crescer 0.7s 0.9s cubic-bezier(0.2, 0.7, 0.2, 1) both;
+  }
+
+  /* Bloco que entra em curva por cima do anterior. */
+  .curva {
+    border-radius: 50% 50% 0 0 / clamp(48px, 13vw, 200px) clamp(48px, 13vw, 200px) 0 0;
+  }
+
+  /* Cena dos projetos: --cw é a largura do vão do H; --i, a posição atual. */
+  .cena {
+    --haste: clamp(14px, 3.2vw, 50px);
+    --cw: min(calc(100vw - 40px - 2 * var(--haste)), 78svh);
+    --ch: calc(var(--cw) * 0.625);
+    --vao: 18px;
+  }
+
+  @media (min-width: 1024px) {
+    .cena {
+      --cw: min(43vw, 680px, 84svh);
     }
-
-    .rv-view[data-visible="true"] {
-      opacity: 1;
-      transform: none;
-    }
   }
 
-  /* FAQ: alterna +/- sem JS, espelhando o comportamento do design. */
-  details[open] .faq-plus {
-    display: none;
+  .cena-trilho {
+    transform: translate3d(
+      0,
+      calc(var(--ch) * -0.5 - var(--i, 0) * (var(--ch) + var(--vao))),
+      0
+    );
   }
 
-  details:not([open]) .faq-minus {
-    display: none;
+  .barra-fina {
+    scrollbar-width: thin;
+    scrollbar-color: color-mix(in srgb, var(--color-paper) 35%, transparent) transparent;
+  }
+
+  .projeto-dialog[open] {
+    animation: surgir 0.35s cubic-bezier(0.2, 0.7, 0.2, 1) both;
+  }
+
+  /* O espaço da barra fica reservado para a página não se mexer atrás do modal. */
+  html:has(.projeto-dialog[open]) {
+    overflow: hidden;
+    scrollbar-gutter: stable;
+  }
+
+  details[open] .faq-sinal {
+    transform: rotate(45deg);
   }
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .rv-load,
-  .rv-view {
-    animation: none;
-    opacity: 1;
-    transform: none;
-    transition: none;
-  }
-
-  /* Congela as decorativas infinitas: floaty, pulseGlow, drift, blink. */
   *,
   *::before,
   *::after {
-    animation-iteration-count: 1 !important;
-    animation-play-state: paused !important;
+    animation: none !important;
+    transition: none !important;
   }
 }

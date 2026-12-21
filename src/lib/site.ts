@@ -13,3 +13,21 @@ export const SITE = {
   tagline:
     "Soluções para operações que não podem parar. Entramos pelo problema, entregamos resultado.",
 } as const;
+
+/** Link do WhatsApp com a mensagem já escrita. */
+export const whatsappLink = (message: string) =>
+  `${SITE.whatsapp}?text=${encodeURIComponent(message)}`;
+
+export const WHATSAPP_DEFAULT = whatsappLink(
+  "Olá! Vim pelo site da HIGH e quero conversar sobre um projeto.",
+);
+
+/** Seções da página, usadas no menu e no rodapé. Os ids ficam em cada seção. */
+export const navLinks = [
+  { label: "Projetos", href: "#projetos" },
+  { label: "Soluções", href: "#solucoes" },
+  { label: "Método", href: "#metodo" },
+  { label: "Quem faz", href: "#quem-faz" },
+  { label: "Modelos", href: "#modelos" },
+  { label: "Dúvidas", href: "#faq" },
+];

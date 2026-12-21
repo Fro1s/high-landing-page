@@ -1,89 +1,61 @@
-import { SITE } from "@/lib/site";
+"use client";
 
-const navLinks = [
-  { label: "Soluções", href: "#servicos" },
-  { label: "Método", href: "#metodo" },
-  { label: "Cases", href: "#cases" },
-  { label: "Modelos", href: "#modelos" },
-];
+import { useRef } from "react";
+import { navLinks, SITE, WHATSAPP_DEFAULT } from "@/lib/site";
+import { useScrollFrame } from "@/lib/useScrollFrame";
 
-const linkClass = "text-[14.5px] text-fg-nav hover:text-fg";
+/** A marca cresce até a altura total conforme o rodapé entra na tela. */
+function grow(element: HTMLElement, rect: DOMRect, viewport: number) {
+  const calm = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  const progress = calm ? 1 : Math.min(1, Math.max(0, (viewport - rect.top) / rect.height));
+  (element.firstElementChild as SVGElement).style.transform = `scaleY(${0.12 + 0.88 * progress})`;
+}
 
-const columnTitleClass =
-  "text-[12.5px] tracking-[.18em] text-fg-faint uppercase";
+const link = "w-fit text-[17px] text-paper/80 transition-colors hover:text-lime";
 
 export default function SiteFooter() {
+  const ref = useRef<HTMLDivElement>(null);
+  useScrollFrame(ref, grow);
+
   return (
-    <footer className="border-t border-white/8 bg-ink">
-      <div className="mx-auto grid max-w-[1240px] grid-cols-[repeat(auto-fit,minmax(min(200px,100%),1fr))] gap-[clamp(28px,4vw,48px)] px-[clamp(20px,5vw,56px)] pt-[clamp(44px,6vw,72px)] pb-[30px]">
+    <footer className="overflow-hidden bg-ink text-paper">
+      <div className="miolo grid gap-10 pt-[clamp(56px,7vw,100px)] pb-14 md:grid-cols-[1.6fr_1fr_1fr]">
         <div>
-          <div className="mb-4 flex items-center gap-2.5">
-            <span className="grid size-[30px] place-items-center rounded-[9px] bg-accent font-display text-[15px] font-bold text-ink">
-              H
-            </span>
-            <span className="font-display text-[19px] font-semibold tracking-[.16em]">
-              {SITE.wordmark}
-            </span>
-          </div>
-          <p className="max-w-[30ch] text-[14.5px] leading-[1.6] text-fg-meta">
-            {SITE.tagline}
+          <p className="max-w-[34ch] text-[20px] leading-[1.45] text-pretty">{SITE.tagline}</p>
+          <p className="mt-6 text-[14px] text-paper/65">
+            © {new Date().getFullYear()} {SITE.name}. Todos os direitos reservados.
           </p>
         </div>
-
-        <div className="flex flex-col gap-3">
-          <div className={columnTitleClass}>Navegar</div>
-          {navLinks.map((link) => (
-            <a key={link.href} href={link.href} className={linkClass}>
-              {link.label}
+        <nav aria-label="Rodapé" className="grid content-start gap-2">
+          {navLinks.map((item) => (
+            <a key={item.href} href={item.href} className={link}>
+              {item.label}
             </a>
           ))}
-        </div>
-
-        <div className="flex flex-col gap-3">
-          <div className={columnTitleClass}>Contato</div>
-          <a href={`mailto:${SITE.email}`} className={linkClass}>
-            {SITE.email}
-          </a>
-          <a href={SITE.phoneHref} className={linkClass}>
-            {SITE.phone}
-          </a>
-          <a
-            href={SITE.whatsapp}
-            target="_blank"
-            rel="noopener noreferrer"
-            className={linkClass}
-          >
+        </nav>
+        <div className="grid content-start gap-2">
+          <a href={WHATSAPP_DEFAULT} target="_blank" rel="noopener noreferrer" className={link}>
             WhatsApp
           </a>
-        </div>
-
-        <div className="flex flex-col gap-3">
-          <div className={columnTitleClass}>Social</div>
-          <a
-            href={SITE.linkedin}
-            target="_blank"
-            rel="noopener noreferrer"
-            className={linkClass}
-          >
-            LinkedIn
+          <a href={SITE.phoneHref} className={link}>
+            {SITE.phone}
           </a>
-          <a
-            href={SITE.instagram}
-            target="_blank"
-            rel="noopener noreferrer"
-            className={linkClass}
-          >
+          <a href={`mailto:${SITE.email}`} className={`${link} break-all`}>
+            {SITE.email}
+          </a>
+          <a href={SITE.instagram} target="_blank" rel="noopener noreferrer" className={link}>
             Instagram
           </a>
         </div>
       </div>
 
-      <div className="mx-auto flex max-w-[1240px] flex-wrap items-center justify-between gap-3.5 border-t border-white/6 px-[clamp(20px,5vw,56px)] pt-[22px] pb-10 text-[13px] text-fg-faint">
-        <span>
-          © {new Date().getFullYear()} {SITE.name}. Todos os direitos
-          reservados.
-        </span>
-        <span>Política de privacidade</span>
+      <div ref={ref} aria-hidden className="h-[46vw] max-h-[86svh] w-full">
+        <svg viewBox="0 0 980 460" preserveAspectRatio="none" className="size-full origin-bottom fill-lime will-change-transform">
+          <path d="M20 0h84v182h72V0h84v460h-84V262h-72v198H20z" />
+          <path d="M296 0h84v460h-84z" />
+          <path d="M416 110C416 36 462 0 536 0s120 36 120 110v46h-84v-42c0-24-12-36-36-36s-36 12-36 36v232c0 24 12 36 36 36s36-12 36-36v-54h-42v-74h126v242h-60l-8-34c-16 26-44 34-74 34-60 0-98-40-98-110z" />
+          <path d="M692 0h84v182h72V0h84v460h-84V262h-72v198h-84z" />
+        </svg>
       </div>
     </footer>
   );
