@@ -1,18 +1,14 @@
 import type { Metadata } from "next";
-import { Space_Grotesk, DM_Sans } from "next/font/google";
+import { Archivo } from "next/font/google";
 import "./globals.css";
 import { getMetadata } from "@/lib/utils";
 import { SITE } from "@/lib/site";
 
-const spaceGrotesk = Space_Grotesk({
-  variable: "--font-space-grotesk",
+// O eixo de largura (wdth) é o que permite os títulos largos e a marca estreita.
+const archivo = Archivo({
+  variable: "--font-archivo",
   subsets: ["latin"],
-  display: "swap",
-});
-
-const dmSans = DM_Sans({
-  variable: "--font-dm-sans",
-  subsets: ["latin"],
+  axes: ["wdth"],
   display: "swap",
 });
 
@@ -26,12 +22,8 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="pt-BR">
-      <body
-        className={`${spaceGrotesk.variable} ${dmSans.variable} antialiased`}
-      >
-        {children}
-      </body>
+    <html lang="pt-BR" className={archivo.variable}>
+      <body>{children}</body>
     </html>
   );
 }
