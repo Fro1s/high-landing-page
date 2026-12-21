@@ -24,7 +24,7 @@ Redesigned in December 2026 with [somospiq.com](https://somospiq.com/) as the re
 - **Type:** one family, Archivo, loaded with the `wdth` axis. `.larga` (125% width, weight 300) is the headline voice, with the key words in `<strong>` (800). `.alta` (62% width) is only for the HIGH wordmark.
 - **Color:** the brand palette, `ink` #08090A, `surface`, `paper` #F2F4F5, `lime` #C9F24D and `lime-soft`, in `@theme` ([globals.css](src/app/globals.css)). Ink dominates; the solutions block is the one light section, and full lime appears in the statement curtain, the featured plan and the contact block. No gradients or glow.
 - **Art:** ink and lime drawings in [HeroArt.tsx](src/components/landing/HeroArt.tsx): a tangle that becomes a straight line (the problem, solved) and the brand H. Do not put project screenshots or team photos inside headlines; the owner rejected both.
-- **Motion:** hero lines rise from a mask, a lime curtain crosses the statement, projects ride between the stems of an H, blocks enter with a curved top (`.curva`), the footer wordmark grows. No generic fade-in reveals.
+- **Motion:** hero lines rise from a mask, a lime curtain crosses the statement, projects ride between the stems of an H, and blocks enter with a curved top (`.curva`). No generic fade-in reveals.
 
 ## Architecture
 
